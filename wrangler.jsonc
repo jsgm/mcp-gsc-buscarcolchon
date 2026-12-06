@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Change the name to deploy another instance (e.g. "mcp-gsc-personal").
+  "name": "mcp-gsc-buscarcolchon",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // OAuth tokens, registered clients and login state.
+  // No "id": the KV namespace is provisioned automatically on the first deploy
+  // (Deploy to Cloudflare button or `wrangler deploy`), and its id is filled in.
+  "kv_namespaces": [{ "binding": "OAUTH_KV","id": "9951b926244043728d5081695cb6375e" }],
+
+  "observability": { "enabled": true }
+
+  // Secrets (listed in .dev.vars.example; the Deploy button asks for them,
+  // or set them with `npx wrangler secret put NAME`):
+  //   GSC_SERVICE_ACCOUNT_JSON          - full JSON key of the Google service account
+  //   CF_ACCESS_CLIENT_ID               - Cloudflare Access for SaaS (OIDC) client ID
+  //   CF_ACCESS_CLIENT_SECRET           - Cloudflare Access for SaaS (OIDC) client secret
+  //   CF_ACCESS_AUTHORIZATION_ENDPOINT  - .../cdn-cgi/access/sso/oidc/<client_id>/authorization
+  //   CF_ACCESS_TOKEN_ENDPOINT          - .../cdn-cgi/access/sso/oidc/<client_id>/token
+  //   CF_ACCESS_KEY_ENDPOINT            - .../cdn-cgi/access/sso/oidc/<client_id>/jwks
+  //
+  // Who can sign in is decided by the Cloudflare Access application's policy.
+}
